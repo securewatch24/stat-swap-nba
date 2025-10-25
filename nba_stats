@@ -1,0 +1,94 @@
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+
+# Database configuration
+app.config["SQLALCHEMY_DATABASE_URI"] = "postgresql://myuser:mypassword@localhost/mydb"
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+db = SQLAlchemy(app)
+
+# Define the Player model
+class Player(db.Model):
+    __tablename__ = "players"
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100), nullable=False)
+    team = db.Column(db.String(10), nullable=False)
+    ppg = db.Column(db.Float)
+    rpg = db.Column(db.Float)
+    apg = db.Column(db.Float)
+
+@app.route("/")
+def index():
+    return "Hello, World!"
+
+# Function to insert all players
+def seed_players():
+    players = [
+        # Golden State Warriors
+        Player(name='Stephen Curry', team='GSW', ppg=23.4, rpg=4.5, apg=6.1),
+        Player(name='Jimmy Butler III', team='GSW', ppg=22.0, rpg=6.7, apg=5.7),
+        Player(name='Andrew Wiggins', team='GSW', ppg=17.6, rpg=4.6, apg=2.4),
+        Player(name='Draymond Green', team='GSW', ppg=8.4, rpg=5.8, apg=5.5),
+        Player(name='Jonathan Kuminga', team='GSW', ppg=16.8, rpg=5.0, apg=2.2),
+        Player(name='Brandin Podziemski', team='GSW', ppg=12.6, rpg=5.6, apg=3.5),
+        Player(name='Buddy Hield', team='GSW', ppg=11.7, rpg=3.4, apg=1.7),
+        Player(name='Dennis Schroder', team='GSW', ppg=10.6, rpg=2.3, apg=4.4),
+        Player(name='Moses Moody', team='GSW', ppg=9.2, rpg=2.2, apg=1.1),
+        Player(name='Kevon Looney', team='GSW', ppg=6.9, rpg=12.9, apg=1.2),
+
+        # Other teams
+        Player(name='Giannis Antetokounmpo', team='MIL', ppg=30.4, rpg=11.9, apg=6.5),
+        Player(name='Shai Gilgeous-Alexander', team='OKC', ppg=32.7, rpg=5.0, apg=6.4),
+        Player(name='Luka Doncic', team='DAL', ppg=28.5, rpg=8.5, apg=8.2),
+        Player(name='Kevin Durant', team='PHX', ppg=26.9, rpg=7.1, apg=5.6),
+        Player(name='LeBron James', team='LAL', ppg=27.1, rpg=7.4, apg=7.2),
+        Player(name='Jaren Jackson Jr.', team='MEM', ppg=22.2, rpg=5.6, apg=2.0),
+        Player(name='Jaylen Brown', team='BOS', ppg=22.2, rpg=5.8, apg=4.5),
+        Player(name='Franz Wagner', team='ORL', ppg=24.2, rpg=5.7, apg=4.7),
+        Player(name='Tyrese Maxey', team='PHI', ppg=21.3, rpg=3.6, apg=5.5),
+        Player(name='Jamal Murray', team='DEN', ppg=21.1, rpg=4.2, apg=6.1),
+        Player(name='Nikola Jokic', team='DEN', ppg=24.5, rpg=10.5, apg=9.5),
+        Player(name='Damian Lillard', team='MIL', ppg=24.1, rpg=4.3, apg=7.5),
+        Player(name='Joel Embiid', team='PHI', ppg=27.5, rpg=11.2, apg=3.9),
+        Player(name='Ja Morant', team='MEM', ppg=26.1, rpg=5.2, apg=8.2),
+        Player(name='Trae Young', team='ATL', ppg=28.4, rpg=3.9, apg=9.3),
+        Player(name='Donovan Mitchell', team='CLE', ppg=28.2, rpg=4.2, apg=5.5),
+        Player(name='Kyrie Irving', team='DAL', ppg=27.4, rpg=5.2, apg=5.4),
+        Player(name='Paul George', team='PHI', ppg=23.8, rpg=5.7, apg=5.6),
+        Player(name='Karl-Anthony Towns', team='MIN', ppg=24.8, rpg=8.3, apg=4.6),
+        Player(name='Zach LaVine', team='NOP', ppg=24.4, rpg=4.5, apg=4.2),
+        Player(name='Tobias Harris', team='PHI', ppg=14.2, rpg=6.2, apg=3.1),
+        Player(name='Bam Adebayo', team='MIA', ppg=19.1, rpg=9.6, apg=3.2),
+        Player(name='Julius Randle', team='NYK', ppg=24.5, rpg=9.2, apg=5.1),
+        Player(name='Domantas Sabonis', team='SAC', ppg=23.4, rpg=12.5, apg=5.6),
+        Player(name='Pascal Siakam', team='IND', ppg=22.8, rpg=7.5, apg=5.3),
+        Player(name='Dejounte Murray', team='ATL', ppg=21.4, rpg=5.2, apg=6.4),
+        Player(name='Deandre Ayton', team='POR', ppg=18.2, rpg=10.5, apg=1.8),
+        Player(name='Brook Lopez', team='MIL', ppg=15.2, rpg=6.7, apg=2.5),
+        Player(name='Marcus Smart', team='MEM', ppg=12.2, rpg=3.8, apg=5.5),
+        Player(name='Robert Covington', team='LAC', ppg=13.5, rpg=4.5, apg=1.4),
+        Player(name='Mikal Bridges', team='PHX', ppg=19.4, rpg=4.5, apg=3.6),
+        Player(name='OG Anunoby', team='NYK', ppg=15.0, rpg=5.5, apg=2.6),
+        Player(name='Jakob Poeltl', team='SAS', ppg=12.1, rpg=9.3, apg=2.8),
+        Player(name='Ivica Zubac', team='LAC', ppg=10.8, rpg=10.2, apg=1.3),
+        Player(name='Aaron Gordon', team='DEN', ppg=16.6, rpg=6.6, apg=3.8),
+        Player(name='Montrezl Harrell', team='PHI', ppg=11.8, rpg=6.2, apg=2.1),
+        Player(name='Jrue Holiday', team='BOS', ppg=18.5, rpg=5.2, apg=4.8),
+        Player(name='Dennis Smith Jr.', team='CHA', ppg=12.9, rpg=4.8, apg=6.1),
+        Player(name='Miles Bridges', team='CHA', ppg=20.5, rpg=7.1, apg=3.7),
+        Player(name='Terry Rozier', team='CHA', ppg=19.3, rpg=4.4, apg=6.6),
+        Player(name='P.J. Tucker', team='PHI', ppg=8.2, rpg=6.8, apg=1.6),
+        Player(name='Donte DiVincenzo', team='NYK', ppg=10.5, rpg=4.2, apg=3.2)
+    ]
+
+    db.session.bulk_save_objects(players)
+    db.session.commit()
+    print("✅ Players inserted successfully!")
+
+if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()  # Create the table if not already present
+        seed_players()   # Populate with data (comment out after first run)
+    app.run(debug=True)
